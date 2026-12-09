@@ -1,6 +1,6 @@
 # nb.net.ge
 
-Landing page for NB Networks, an internet provider in the Dusheti / Mtskheta-Mtianeti region. Built with **Astro + TypeScript** and output as a fully static site.
+Landing page for nb.net, an internet provider in the Dusheti / Mtskheta-Mtianeti region. Built with **Astro + TypeScript** and output as a fully static site.
 
 ## Commands
 

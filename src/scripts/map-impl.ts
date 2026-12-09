@@ -73,7 +73,7 @@ export async function mountMap(root: HTMLElement): Promise<void> {
       fillColor: isBase ? COLORS.base : isFocus ? COLORS.focus : confirmed ? COLORS.ok : COLORS.check,
       fillOpacity: confirmed || isBase || isFocus ? 0.95 : 0.8,
     })
-      .bindTooltip(isBase ? `${p.n} — NB Networks` : p.n, { direction: 'top', offset: [0, -6] })
+      .bindTooltip(isBase ? `${p.n} — nb.net` : p.n, { direction: 'top', offset: [0, -6] })
       .bindPopup(popup(p, isBase ? 'ჩვენი ბაზა' : confirmed ? 'დაფარვის ზონაში' : 'გადაამოწმეთ დაფარვა'))
       .addTo(map);
     if (isFocus) marker.bringToFront();

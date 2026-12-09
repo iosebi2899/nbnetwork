@@ -35,7 +35,7 @@ const fontLatin = pathToFileURL(
 ).href;
 
 const page = (title, body) => `<!DOCTYPE html>
-<html lang="ka"><head><meta charset="utf-8"><title>${title} — NB Networks</title>
+<html lang="ka"><head><meta charset="utf-8"><title>${title} — nb.net</title>
 <style>
   @font-face { font-family: 'Noto Sans Georgian'; font-weight: 100 900; src: url('${font}') format('woff2'); unicode-range: U+0589, U+10A0-10FF, U+1C90-1CBF, U+2D00-2D2F; }
   @font-face { font-family: 'Noto Sans Georgian'; font-weight: 100 900; src: url('${fontLatin}') format('woff2'); }
@@ -68,7 +68,7 @@ const page = (title, body) => `<!DOCTYPE html>
 </style></head>
 <body>
   <div class="top">
-    <div class="brand">nb<span>networks</span></div>
+    <div class="brand">nb<span>.net</span></div>
     <div class="approve">
       დამტკიცებულია ინდ. მეწარმის მიერ<br>
       <strong>ი/მ ნუგზარ ლაფანაშვილი</strong>, ს/კ 16001001155<br>

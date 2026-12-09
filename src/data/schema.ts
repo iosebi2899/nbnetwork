@@ -20,7 +20,7 @@ export function business(): Node {
     '@type': ['LocalBusiness', 'Organization'],
     '@id': BUSINESS_ID,
     name: SITE.name,
-    alternateName: ['NBNet', 'ენბინეტი', 'nbnetworks', 'NB Networks დუშეთი'],
+    alternateName: ['NB Networks', 'NBNet', 'nbnetworks', 'ენბინეტი'],
     legalName: SITE.legalName,
     description: SITE.description,
     url: `${SITE.url}/`,

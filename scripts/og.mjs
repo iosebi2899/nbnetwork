@@ -15,9 +15,9 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
     <path d="M11 9 A18 18 0 0 1 29 27" fill="none" stroke="#b026c9" stroke-width="3.2" stroke-linecap="round"/>
     <circle cx="12" cy="26" r="3.2" fill="#e58cf5"/>
   </g>
-  <text x="80" y="360" font-family="Arial, sans-serif" font-size="96" fill="#fff" letter-spacing="-2"><tspan font-weight="700">nb</tspan><tspan fill="#c9cde4">networks</tspan></text>
+  <text x="80" y="360" font-family="Arial, sans-serif" font-size="96" fill="#fff" letter-spacing="-2"><tspan font-weight="700">nb</tspan><tspan fill="#c9cde4">.net</tspan></text>
   <text x="80" y="440" font-family="Arial, sans-serif" font-size="36" fill="#e58cf5">WI-FI · Optic · Satellite · 24/7</text>
-  <text x="80" y="540" font-family="Arial, sans-serif" font-size="32" fill="#c9cde4">NB Networks · ☎ 599-298-456</text>
+  <text x="80" y="540" font-family="Arial, sans-serif" font-size="32" fill="#c9cde4">nb.net · ☎ 599-298-456</text>
   <text x="1120" y="160" text-anchor="end" font-family="Arial, sans-serif" font-size="120" font-weight="700" fill="#fff">50<tspan font-size="40" fill="#c9cde4"> Mbps</tspan></text>
 </svg>`;
 
