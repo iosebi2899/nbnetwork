@@ -5,6 +5,8 @@ export const SITE = {
   title: 'ინტერნეტ პროვაიდერი მცხეთა-მთიანეთში | NB Networks',
   description:
     'ინტერნეტის შემოყვანა მცხეთისა და დუშეთის რაიონების სოფლებში. სტაბილური ინტერნეტი 9–15 Mbps, 30 ლარიდან. WI-FI და ქსელის მონტაჟი, 24/7 მხარდაჭერა. ☎ 599-298-456',
+  /** Shows the "test mode" badge in the hero corner on every page. Set to false at launch. */
+  testMode: true,
   phone: '599298456',
   phoneDisplay: '599-298-456',
   phoneIntl: '+995599298456',

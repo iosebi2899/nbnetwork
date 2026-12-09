@@ -1,0 +1,41 @@
+---
+import { SITE } from '../data/site';
+---
+
+{/* Pill in the top-right corner of a dark hero; the hero must be position: relative. */}
+{
+  SITE.testMode && (
+    <span class="test-mode" role="status">
+      <span class="dot" aria-hidden="true" />
+      სატესტო რეჟიმი
+    </span>
+  )
+}
+
+<style>
+  .test-mode {
+    position: absolute;
+    z-index: 2;
+    top: 14px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 196, 61, 0.35);
+    color: #ffd77a;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ffc43d;
+    box-shadow: 0 0 0 3px rgba(255, 196, 61, 0.2);
+  }
+</style>

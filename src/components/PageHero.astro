@@ -1,5 +1,6 @@
 ---
 import { SITE } from '../data/site';
+import TestModeBadge from './TestModeBadge.astro';
 import type { Crumb } from '../data/schema';
 
 interface Props {
@@ -16,6 +17,7 @@ const { crumbs, title, lead, note, status } = Astro.props;
 
 <section class="hero">
   <div class="glow" aria-hidden="true"></div>
+  <TestModeBadge />
   <div class="inner">
     <nav aria-label="breadcrumb">
       <ol class="crumbs">
@@ -172,7 +174,8 @@ const { crumbs, title, lead, note, status } = Astro.props;
   }
   @media (max-width: 559px) {
     .inner {
-      padding: 28px 20px 48px;
+      /* Room for the test-mode badge in the top-right corner. */
+      padding: 56px 20px 48px;
     }
     h1 {
       font-size: 32px;
