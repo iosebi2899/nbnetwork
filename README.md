@@ -1,4 +1,4 @@
-# nbnetworks.ge
+# nb.net.ge
 
 Landing page for NB Networks, an internet provider in the Dusheti / Mtskheta-Mtianeti region. Built with **Astro + TypeScript** and output as a fully static site.
 
@@ -43,10 +43,10 @@ Every settlement in Mtskheta-Mtianeti gets its own page: `/internet/<municipalit
 
 ### After deploying (required for location-based results)
 
-1. **Google Business Profile** (business.google.com). This is what makes Google show the business for "ინტერნეტი" or "internet provider near me" in Maps and the local pack. Create a service-area business with category *Internet service provider*, add the service areas (Dusheti, Mtskheta, Tianeti, Kazbegi municipalities), set the website to `https://nbnetworks.ge/`, and use the same phone number. Ask customers for reviews.
-2. **Google Search Console:** verify the domain and submit `https://nbnetworks.ge/sitemap-index.xml`.
+1. **Google Business Profile** (business.google.com). This is what makes Google show the business for "ინტერნეტი" or "internet provider near me" in Maps and the local pack. Create a service-area business with category *Internet service provider*, add the service areas (the served villages in Mtskheta and Dusheti municipalities), set the website to `https://nb.net.ge/`, and use the same phone number. Ask customers for reviews.
+2. **Google Search Console:** verify the domain and submit `https://nb.net.ge/sitemap-index.xml`.
 3. **Bing Webmaster Tools:** import from Search Console.
-4. Link the site from the Facebook page (`ispnbnet`) and ask PayNet to link `nbnetworks.ge` from their contact page.
+4. Link the site from the Facebook page (`ispnbnet`) and ask PayNet to link `nb.net.ge` from their contact page.
 
 ## Deploy
 

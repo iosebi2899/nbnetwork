@@ -3,9 +3,9 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  // Public address of the site. Free Cloudflare Pages URL by default; set SITE_URL
-  // (e.g. https://nbnetworks.ge) once a custom domain is attached.
-  site: process.env.SITE_URL ?? 'https://nbnetworks.pages.dev',
+  // Public address of the site (canonical URLs, sitemap, structured data).
+  // SITE_URL overrides it, e.g. for a preview deployment.
+  site: process.env.SITE_URL ?? 'https://nb.net.ge',
   trailingSlash: 'always',
   integrations: [sitemap({ filter: (page) => !page.includes('/404') })],
   build: {

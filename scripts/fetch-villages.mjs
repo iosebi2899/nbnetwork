@@ -2,7 +2,7 @@
 // Dusheti community lists). Run manually when the list needs refreshing: npm run villages
 import fs from 'node:fs';
 
-const UA = { 'User-Agent': 'nbnetworks.ge data script (lnugzar@gmail.com)' };
+const UA = { 'User-Agent': 'nb.net.ge data script (lnugzar@gmail.com)' };
 const API = 'https://ka.wikipedia.org/w/api.php';
 
 const MUNICIPALITIES = [
