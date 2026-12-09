@@ -5,7 +5,6 @@ import PageHero from '../../../components/PageHero.astro';
 import Packages from '../../../components/Packages.astro';
 import PlaceLinks from '../../../components/PlaceLinks.astro';
 import ConnectSteps from '../../../components/ConnectSteps.astro';
-import Faq from '../../../components/Faq.astro';
 import Contact from '../../../components/Contact.astro';
 import Footer from '../../../components/Footer.astro';
 import {
@@ -17,8 +16,7 @@ import {
   type Municipality,
 } from '../../../data/places';
 import { SITE } from '../../../data/site';
-import { HOME_FAQ } from '../../../data/faq';
-import { areaService, breadcrumbs, faqPage, type Crumb } from '../../../data/schema';
+import { areaService, breadcrumbs, type Crumb } from '../../../data/schema';
 
 export function getStaticPaths() {
   return MUNICIPALITIES.map((m) => ({ params: { municipality: m.key }, props: { m } }));
@@ -43,13 +41,12 @@ const crumbs: Crumb[] = [
   { name: 'დაფარვა', href: '/internet/' },
   { name: m.full, href: url },
 ];
-const faq = HOME_FAQ.slice(0, 4);
 ---
 
 <Base
   title={`ინტერნეტი ${m.loc} — ${list.length} სოფელი | NB Networks`}
-  description={`ინტერნეტის შემოყვანა ${m.loc}: ${sample} და სხვა სოფლები. სტაბილური ინტერნეტი 25–50 Mbps, WI-FI მონტაჟი. ☎ ${SITE.phoneDisplay}`}
-  schema={[breadcrumbs(crumbs), areaService(m.full, m.loc, url), faqPage(faq)]}
+  description={`ინტერნეტის შემოყვანა ${m.loc}: ${sample} და სხვა სოფლები. სტაბილური ინტერნეტი 9–15 Mbps, WI-FI მონტაჟი. ☎ ${SITE.phoneDisplay}`}
+  schema={[breadcrumbs(crumbs), areaService(m.full, m.loc, url)]}
 >
   <div class="page">
     <Header />
@@ -78,7 +75,6 @@ const faq = HOME_FAQ.slice(0, 4);
 
       <Packages title={`ინტერნეტ პაკეტები ${m.loc}`} />
       <ConnectSteps loc={m.loc} />
-      <Faq title="ხშირად დასმული კითხვები" items={faq} band />
 
       <section class="villages container" aria-labelledby="others-title">
         <h2 id="others-title" class="h2">ინტერნეტი სხვა მუნიციპალიტეტებში</h2>

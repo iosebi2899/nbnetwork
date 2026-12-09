@@ -25,9 +25,9 @@ export interface Municipality {
   latin: string;
 }
 
-export const MUNICIPALITIES: readonly Municipality[] = [
-  { key: 'dusheti', full: 'დუშეთის მუნიციპალიტეტი', loc: 'დუშეთის მუნიციპალიტეტში', short: 'დუშეთი', latin: 'Dusheti' },
+const ALL_MUNICIPALITIES: readonly Municipality[] = [
   { key: 'mtskheta', full: 'მცხეთის მუნიციპალიტეტი', loc: 'მცხეთის მუნიციპალიტეტში', short: 'მცხეთა', latin: 'Mtskheta' },
+  { key: 'dusheti', full: 'დუშეთის მუნიციპალიტეტი', loc: 'დუშეთის მუნიციპალიტეტში', short: 'დუშეთი', latin: 'Dusheti' },
   { key: 'tianeti', full: 'თიანეთის მუნიციპალიტეტი', loc: 'თიანეთის მუნიციპალიტეტში', short: 'თიანეთი', latin: 'Tianeti' },
   { key: 'kazbegi', full: 'ყაზბეგის მუნიციპალიტეტი', loc: 'ყაზბეგის მუნიციპალიტეტში', short: 'ყაზბეგი', latin: 'Kazbegi' },
 ];
@@ -38,18 +38,31 @@ export const REGION = { name: 'მცხეთა-მთიანეთი', loc
 export const BASE_SLUG = 'choporti';
 
 /**
- * Settlements where service is confirmed. Everything else gets "call to check" wording
- * instead of a coverage claim. Add slugs (or whole communities) as coverage is confirmed.
+ * Settlements we serve. Only these get pages, map markers and search results;
+ * add a slug (or a whole community) here to put a new village on the site.
  */
 export const CONFIRMED = {
-  slugs: new Set<string>(['dusheti', 'toncha']),
-  communities: new Set<string>(['ჭოპორტის თემი']),
+  slugs: new Set<string>([
+    // მცხეთის რაიონი
+    'aghdgomelaantkari', 'akhalubani', 'misaktsieli', 'navazi', 'natakhtari', 'saguramo', 'tserovani', 'tsilkani',
+    // დუშეთის რაიონი
+    'choporti', 'tsitelsopeli', 'sakramulo', 'bazaleti',
+  ]),
+  communities: new Set<string>(),
 };
 
-export const PLACES = raw as Place[];
+export const isConfirmed = (p: Place): boolean =>
+  CONFIRMED.slugs.has(p.slug) || (p.community !== null && CONFIRMED.communities.has(p.community));
+
+export const PLACES = (raw as Place[]).filter(isConfirmed);
+
+/** Municipalities that have at least one served place. */
+export const MUNICIPALITIES: readonly Municipality[] = ALL_MUNICIPALITIES.filter((m) =>
+  PLACES.some((p) => p.municipality === m.key),
+);
 
 export const municipality = (key: MunicipalityKey): Municipality =>
-  MUNICIPALITIES.find((m) => m.key === key)!;
+  ALL_MUNICIPALITIES.find((m) => m.key === key)!;
 
 export const placesIn = (key: MunicipalityKey): Place[] =>
   PLACES.filter((p) => p.municipality === key).sort(byName);
@@ -57,8 +70,6 @@ export const placesIn = (key: MunicipalityKey): Place[] =>
 export const placeUrl = (p: Place): string => `/internet/${p.municipality}/${p.slug}/`;
 export const municipalityUrl = (key: MunicipalityKey): string => `/internet/${key}/`;
 
-export const isConfirmed = (p: Place): boolean =>
-  CONFIRMED.slugs.has(p.slug) || (p.community !== null && CONFIRMED.communities.has(p.community));
 
 const collator = new Intl.Collator('ka');
 export const byName = (a: Place, b: Place): number => collator.compare(a.name, b.name);
@@ -113,11 +124,9 @@ export function groupByCommunity(list: Place[]): { title: string | null; places:
     .map(([title, places]) => ({ title, places }));
 }
 
-/** Villages people search for most — shown on the home page. */
-export const FEATURED_SLUGS = [
-  'choporti', 'dusheti', 'toncha', 'zhinvali', 'pasanauri', 'ananuri', 'bazaleti', 'mchadijvari',
-  'magharoskari', 'kvesheti', 'lapanaantkari', 'chartali', 'mtskheta', 'tianeti', 'stepantsminda', 'gudauri',
-] as const;
-
-export const featured = (): Place[] =>
-  FEATURED_SLUGS.map((s) => PLACES.find((p) => p.slug === s)).filter((p): p is Place => Boolean(p));
+/** Confirmed coverage, grouped by district — shown on the home page. */
+export const servedGroups = (): { title: string; places: Place[] }[] =>
+  [
+    { key: 'mtskheta' as const, title: 'მცხეთის რაიონი' },
+    { key: 'dusheti' as const, title: 'დუშეთის რაიონი' },
+  ].map(({ key, title }) => ({ title, places: placesIn(key) }));

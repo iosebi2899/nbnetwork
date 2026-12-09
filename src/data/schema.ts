@@ -1,4 +1,4 @@
-import { SITE, PACKAGES, faqAnswerText, type FaqItem } from './site';
+import { SITE, PACKAGES } from './site';
 import { BASE, MUNICIPALITIES, REGION, locative, municipality, type Place } from './places';
 
 type Node = Record<string, unknown>;
@@ -28,7 +28,7 @@ export function business(): Node {
     image: abs('/og.png'),
     telephone: SITE.phoneIntl,
     email: SITE.email,
-    priceRange: '25–50 ₾',
+    priceRange: '30–50 ₾',
     currenciesAccepted: 'GEL',
     sameAs: [SITE.facebook],
     address: {
@@ -49,7 +49,7 @@ export function business(): Node {
       opens: '00:00',
       closes: '23:59',
     },
-    knowsAbout: ['ინტერნეტის შემოყვანა', 'WI-FI ინსტალაცია', 'ქსელის მონტაჟი', 'ოპტიკური ინტერნეტი', 'უსადენო ინტერნეტი'],
+    knowsAbout: ['ინტერნეტის შემოყვანა', 'WI-FI ინსტალაცია', 'ქსელის მონტაჟი', 'უსადენო ინტერნეტი'],
     hasOfferCatalog: { '@type': 'OfferCatalog', name: 'ინტერნეტ პაკეტები', itemListElement: offers() },
   };
 }
@@ -78,11 +78,6 @@ export interface Crumb {
 export const breadcrumbs = (crumbs: Crumb[]): Node => ({
   '@type': 'BreadcrumbList',
   itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.href) })),
-});
-
-export const faqPage = (items: readonly FaqItem[]): Node => ({
-  '@type': 'FAQPage',
-  mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: faqAnswerText(f) } })),
 });
 
 export function placeService(p: Place, url: string): Node {

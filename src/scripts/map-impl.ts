@@ -36,7 +36,10 @@ export async function mountMap(root: HTMLElement): Promise<void> {
   const focus = root.dataset['focus'] ? (JSON.parse(root.dataset['focus']) as { g: [number, number]; u: string }) : null;
 
   const [all] = await Promise.all([loadPlaces(), loadCss()]);
-  const places = all.filter((p): p is PlaceRecord & { g: [number, number] } => Boolean(p.g));
+  // Only the served list (plus the office and, on a village page, that village) is drawn.
+  const places = all.filter(
+    (p): p is PlaceRecord & { g: [number, number] } => Boolean(p.g) && Boolean(p.c || p.b || focus?.u === p.u),
+  );
   root.querySelector('[data-map-placeholder]')?.remove();
 
   const touch = window.matchMedia('(pointer: coarse)').matches;

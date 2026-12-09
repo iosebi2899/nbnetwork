@@ -2,7 +2,7 @@
 import PlaceSearch from './PlaceSearch.astro';
 import PlaceLinks from './PlaceLinks.astro';
 import CoverageMap from './CoverageMap.astro';
-import { MUNICIPALITIES, REGION, featured, municipalityUrl, placesIn } from '../data/places';
+import { MUNICIPALITIES, REGION, municipalityUrl, placesIn, servedGroups } from '../data/places';
 
 interface Props {
   /** White band background (alternates with neighbouring sections). */
@@ -17,8 +17,8 @@ const { band = false } = Astro.props;
       <span class="eyebrow">დაფარვა</span>
       <h2 id="coverage-title" class="h2">ინტერნეტი {REGION.loc}</h2>
       <p class="lead">
-        ინტერნეტის შემოყვანა დუშეთის, მცხეთის, თიანეთის და ყაზბეგის მუნიციპალიტეტების სოფლებში, ქალაქებსა და დაბებში. მოძებნეთ
-        თქვენი დასახლება და გაიგეთ, როგორ შემოგიყვანოთ ინტერნეტი.
+        ინტერნეტის შემოყვანა მცხეთისა და დუშეთის რაიონების სოფლებში. მოძებნეთ თქვენი სოფელი და გაიგეთ, როგორ შემოგიყვანოთ
+        ინტერნეტი.
       </p>
     </div>
 
@@ -38,10 +38,14 @@ const { band = false } = Astro.props;
       }
     </div>
 
-    <div class="popular">
-      <h3 class="popular-title">პოპულარული ძიებები</h3>
-      <PlaceLinks places={featured()} />
-    </div>
+    {
+      servedGroups().map((g) => (
+        <div class="popular">
+          <h3 class="popular-title">{g.title}</h3>
+          <PlaceLinks places={g.places} />
+        </div>
+      ))
+    }
   </div>
 </section>
 

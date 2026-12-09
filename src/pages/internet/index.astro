@@ -19,7 +19,7 @@ const crumbs: Crumb[] = [
 
 <Base
   title={`დაფარვის ზონა — ინტერნეტი ${REGION.loc}, ${PLACES.length} დასახლება | NB Networks`}
-  description={`ინტერნეტის შემოყვანა ${REGION.loc}: დუშეთის, მცხეთის, თიანეთის და ყაზბეგის მუნიციპალიტეტების ${PLACES.length} დასახლება. მოძებნეთ თქვენი სოფელი, ქალაქი ან დაბა. ☎ ${SITE.phoneDisplay}`}
+  description={`ინტერნეტის შემოყვანა ${REGION.loc}: მცხეთისა და დუშეთის რაიონების ${PLACES.length} სოფელი. მოძებნეთ თქვენი სოფელი. ☎ ${SITE.phoneDisplay}`}
   schema={[breadcrumbs(crumbs), areaService(REGION.name, REGION.loc, '/internet/')]}
 >
   <div class="page">
@@ -29,7 +29,7 @@ const crumbs: Crumb[] = [
         crumbs={crumbs}
         title={`ინტერნეტი ${REGION.loc}`}
         lead="ინტერნეტ პროვაიდერი NB Networks — დაფარვის ზონა. მოძებნეთ თქვენი სოფელი, ქალაქი ან დაბა და გაიგეთ, როგორ შემოგიყვანოთ ინტერნეტი."
-        note={`Internet in ${REGION.latin}: Dusheti, Mtskheta, Tianeti, Kazbegi`}
+        note={`Internet in ${REGION.latin}: ${MUNICIPALITIES.map((m) => m.latin).join(', ')}`}
       />
 
       <section class="list container" aria-label="დასახლებების სია">

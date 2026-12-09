@@ -4,7 +4,7 @@ export const SITE = {
   name: 'NB Networks',
   title: 'ინტერნეტ პროვაიდერი მცხეთა-მთიანეთში | NB Networks',
   description:
-    'ინტერნეტის შემოყვანა დუშეთის, მცხეთის, თიანეთის და ყაზბეგის სოფლებში. სტაბილური ინტერნეტი 25–50 Mbps, 25 ლარიდან. WI-FI და ქსელის მონტაჟი, 24/7 მხარდაჭერა. ☎ 599-298-456',
+    'ინტერნეტის შემოყვანა მცხეთისა და დუშეთის რაიონების სოფლებში. სტაბილური ინტერნეტი 9–15 Mbps, 30 ლარიდან. WI-FI და ქსელის მონტაჟი, 24/7 მხარდაჭერა. ☎ 599-298-456',
   phone: '599298456',
   phoneDisplay: '599-298-456',
   phoneIntl: '+995599298456',
@@ -25,9 +25,9 @@ export interface Package {
 }
 
 export const PACKAGES: readonly Package[] = [
-  { speed: 25, price: 25 },
-  { speed: 30, price: 30 },
-  { speed: 50, price: 50 },
+  { speed: 9, price: 30 },
+  { speed: 12, price: 40 },
+  { speed: 15, price: 50 },
 ];
 
 /** `id` links are in-page sections of the home page; `href` links are separate pages. */
@@ -38,18 +38,24 @@ export const NAV_LINKS = [
   { id: 'contact', label: 'კონტაქტი' },
 ] as const;
 
-export const PAYNET_URL = 'https://paynet.ge/';
-
-export interface FaqItem {
-  q: string;
-  /** Answer paragraph (shown before the list when both are set). */
-  a?: string;
-  /** Answer bullet points. */
-  list?: readonly string[];
+export interface LegalDoc {
+  title: string;
+  /** Link to the document; null shows the title as plain text. */
+  href: string | null;
 }
 
-/** Plain-text answer for structured data. */
-export const faqAnswerText = (f: FaqItem): string => [f.a, ...(f.list ?? [])].filter(Boolean).join(' ');
+/**
+ * Legal documents listed in the footer. The PDFs are built from legal/*.html
+ * by `npm run legal` (scripts/legal-pdf.mjs).
+ */
+export const LEGAL_DOCS: readonly LegalDoc[] = [
+  { title: 'აბონენტის ხელშეკრულება', href: '/legal/contract.pdf' },
+  { title: 'სტანდარტული პირობები', href: '/legal/terms.pdf' },
+  { title: 'საჩივრების განხილვის დებულება', href: '/legal/complaints.pdf' },
+  { title: 'აბონენტის ეთიკის კოდექსი', href: '/legal/ethics.pdf' },
+];
+
+export const PAYNET_URL = 'https://paynet.ge/';
 
 export interface Service {
   title: string;

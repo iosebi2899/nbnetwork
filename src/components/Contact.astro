@@ -28,9 +28,6 @@ import { SITE } from '../data/site';
           <span class="value mail">{SITE.email}</span>
         </span>
       </a>
-      <div class="social">
-        <a href={SITE.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
-      </div>
     </address>
   </div>
 </section>
@@ -140,27 +137,6 @@ import { SITE } from '../data/site';
     font-weight: 600;
     overflow-wrap: anywhere;
   }
-  .social {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .social a {
-    display: flex;
-    align-items: center;
-    height: 44px;
-    padding: 0 18px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #fff;
-    font-size: 14px;
-    font-weight: 600;
-  }
-  .social a:hover {
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-  }
-
   @media (max-width: 559px) {
     .contact {
       padding: 32px 12px 24px;

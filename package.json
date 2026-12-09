@@ -8,6 +8,7 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "og": "node scripts/og.mjs",
+    "legal": "node scripts/legal-pdf.mjs",
     "villages": "node scripts/fetch-villages.mjs"
   },
   "dependencies": {

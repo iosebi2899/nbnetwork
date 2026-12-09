@@ -2,7 +2,6 @@
 import PlaceLinks from './PlaceLinks.astro';
 import CoverageMap from './CoverageMap.astro';
 import {
-  BASE,
   REGION,
   distanceKm,
   municipality,
@@ -18,7 +17,6 @@ interface Props {
 const { place: p } = Astro.props;
 const m = municipality(p.municipality);
 const km = (a: Place, b: Place): number | null => (a.geo && b.geo ? Math.round(distanceKm(a.geo, b.geo)) : null);
-const fromBase = p === BASE ? 0 : km(p, BASE);
 const near = nearest(p, 10);
 const kind = { town: 'ქალაქი', daba: 'დაბა', village: 'სოფელი' }[p.kind];
 const mapUrl = p.geo ? `https://www.google.com/maps/search/?api=1&query=${p.geo[0]},${p.geo[1]}` : null;
@@ -36,16 +34,6 @@ const mapUrl = p.geo ? `https://www.google.com/maps/search/?api=1&query=${p.geo[
       {p.community && <div><dt>თემი</dt><dd>{p.community}</dd></div>}
       <div><dt>მუნიციპალიტეტი</dt><dd><a href={municipalityUrl(m.key)}>{m.full}</a></dd></div>
       <div><dt>რეგიონი</dt><dd>{REGION.name}</dd></div>
-      {
-        fromBase !== null && fromBase > 0 && (
-          <div>
-            <dt>მანძილი ჩვენი ბაზიდან</dt>
-            <dd>
-              ≈ {fromBase} კმ ({BASE.name}დან, პირდაპირი ხაზით)
-            </dd>
-          </div>
-        )
-      }
       {
         mapUrl && (
           <div>

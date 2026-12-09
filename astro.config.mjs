@@ -13,4 +13,9 @@ export default defineConfig({
     inlineStylesheets: 'always',
   },
   compressHTML: true,
+  vite: {
+    // Leaflet is imported lazily, so Vite would only discover it on first map load and
+    // re-optimize mid-session (504 "Outdated Optimize Dep" → map fails in dev). Pre-bundle it.
+    optimizeDeps: { include: ['leaflet'] },
+  },
 });
